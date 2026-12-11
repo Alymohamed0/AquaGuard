@@ -1,0 +1,72 @@
+{
+  "engine_vs_EpanetSimulator": {
+    "rows_compared": 2017,
+    "max_abs_dP_m": 6.413517468217833e-06,
+    "max_abs_dQ_m3h": 8.009615147841487e-05,
+    "max_abs_dL_m": 4.741661061125058e-06,
+    "level_std_m": 0.4603840339157263
+  },
+  "calibration_scan_clean_week_2018-01-01_to_07": [
+    {
+      "scale": 0.8,
+      "pressure_MAE_m": 0.20756375904581398,
+      "flow_MAE_m3h": 11.589780358089381,
+      "flow_bias_m3h": {
+        "PUMP_1": -0.5555893754894842,
+        "p227": -6.16272566554213,
+        "p235": -5.641772204389311
+      }
+    },
+    {
+      "scale": 0.84,
+      "pressure_MAE_m": 0.15262107758308166,
+      "flow_MAE_m3h": 7.822902326453862,
+      "flow_bias_m3h": {
+        "PUMP_1": -0.38027944177360146,
+        "p227": -3.0394194918499036,
+        "p235": -2.309569002150649
+      }
+    },
+    {
+      "scale": 0.88,
+      "pressure_MAE_m": 0.1205800709261304,
+      "flow_MAE_m3h": 6.950567818652696,
+      "flow_bias_m3h": {
+        "PUMP_1": 0.5364257977050734,
+        "p227": 0.43547999231938045,
+        "p235": 1.4124382479036528
+      }
+    },
+    {
+      "scale": 0.92,
+      "pressure_MAE_m": 0.1026879075585737,
+      "flow_MAE_m3h": 7.476806391702269,
+      "flow_bias_m3h": {
+        "PUMP_1": 1.4944360542416608,
+        "p227": 3.930651703804138,
+        "p235": 5.155478123616298
+      }
+    },
+    {
+      "scale": 0.96,
+      "pressure_MAE_m": 0.10248550218860038,
+      "flow_MAE_m3h": 8.824870351200085,
+      "flow_bias_m3h": {
+        "PUMP_1": 2.385506774722814,
+        "p227": 7.394388033804753,
+        "p235": 8.863013397154416
+      }
+    },
+    {
+      "scale": 1.0,
+      "pressure_MAE_m": 0.12339238131548085,
+      "flow_MAE_m3h": 10.737802728412497,
+      "flow_bias_m3h": {
+        "PUMP_1": 3.253749980963524,
+        "p227": 10.847165894174475,
+        "p235": 12.558678840156695
+      }
+    }
+  ],
+  "note": "Residual flow MAE at the best scale is model/demand mismatch (the INP uses one repeating weekly pattern; real demand varies by season)."
+}
