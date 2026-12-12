@@ -14,6 +14,23 @@
 
 [النتائج التفصيلية](maquette_verified/verification_results.json) · [توقعات السيناريوهات](maquette_verified/scenario_predictions.csv) · [إعادة الاختبار](maquette_verified/README.md) · [تدقيق البيانات](recovery/dataset_audit.json) · [النتائج التاريخية](recovery/HISTORICAL_V2_REFERENCE.md)
 
+## نتائج L‑TOWN / BattLeDIM
+
+### أرقام V2 التاريخية
+
+| التقييم المبلّغ عنه على BattLeDIM 2019 | النتيجة |
+|---|---:|
+| أحداث طابقت إنذارًا خلال 7 أيام | 5 / 19 |
+| إنذارات كاذبة | 4 |
+| Precision / Recall / F1 | 55.6% / 26.3% / 35.7% |
+| وسيط خطأ تحديد مكان التسريب | 523.7 متر |
+
+تعتمد الأرقام على السجل التاريخي. ملفات النموذج والسكربتات الخاصة بالتقييم الأصلي لم تُسترجع، فالأرقام تظل غير مؤكدة بإعادة التشغيل. نافذة المطابقة هنا **7 أيام** وفي Final **24 ساعة**، فدرجات F1 لا تصلح للمقارنة المباشرة. [السجل التاريخي](recovery/HISTORICAL_V2_REFERENCE.md) · [حالة الاسترجاع](RECOVERY_STATUS.md)
+
+### تقارير تحديد الموقع المحفوظة
+
+من عمود خطأ الإحداثيات في ملفات CSV المتاحة، بلغ وسيط الخطأ **586.7 متر** في تقرير النسخة المؤرشفة و**396.8 متر** في تقرير Unified، على 19 صفًا لكل تقرير. [تقرير النسخة المؤرشفة](outputs/2019_v2_results.csv) · [تقرير Unified](outputs/unified_2019_report.csv)
+
 ---
 
 # AquaGuard AI — Smart Water Leak Detection & Localization
