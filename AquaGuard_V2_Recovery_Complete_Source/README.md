@@ -14,7 +14,31 @@
 
 [النتائج التفصيلية](maquette_verified/verification_results.json) · [توقعات السيناريوهات](maquette_verified/scenario_predictions.csv) · [إعادة الاختبار](maquette_verified/README.md) · [تدقيق البيانات](recovery/dataset_audit.json) · [النتائج التاريخية](recovery/HISTORICAL_V2_REFERENCE.md)
 
-## نتائج L‑TOWN / BattLeDIM
+## نتائج Shadow Mode على L‑TOWN
+
+أعدنا تشغيل سجلات BattLeDIM 2019 زمنيًا. سجّل كل مسار إنذارات مرشحة في وضع المراقبة الصامتة، وطابقنا كل إنذار مع حدث واحد بحد أقصى، من بداية التسريب وحتى 24 ساعة أو نهاية الحدث، أيهما أسبق. عدد الأحداث المسجّلة 19. دي إعادة تشغيل لسجلات شبكة سبق استخدامها في المشروع.
+
+| مسار المراقبة الصامتة | أحداث مكتشفة خلال 24 ساعة | بدايات إنذار غير مطابقة | Precision | Recall | F1 للأحداث | وسيط التأخير |
+|---|---:|---:|---:|---:|---:|---:|
+| Final · كاشف المراقبة الأساسي | 8 / 19 | 149 | 5.1% | 42.1% | 9.1% | 12 ساعة و25 دقيقة |
+| Final · كاشف بداية التسريب | 5 / 19 | 35 | 12.5% | 26.3% | **16.9%** | ساعتان و5 دقائق |
+| V2 Recovery · النموذجان المؤرشفان | 5 / 19 | 44 | 10.2% | 26.3% | 14.7% | 3 ساعات |
+
+كاشف بداية التسريب في Final أعطى أعلى F1 وأقل عدد إنذارات غير مطابقة في الإعادة دي. الكاشف الأساسي التقط 3 أحداث إضافية مقابل 114 بداية إنذار غير مطابقة زيادة.
+
+**النماذج** · شغّلنا وزني ST‑GCN الأقدم الموجودين في الأرشيف. أصلحنا استخدام القراءات اللاحقة في خصائص بداية السجل وثبّتنا العتبات باستخدام النصف الثاني من 2018 قبل تقييم 2019. أوزان V2 الأصلية غير متاحة. ضبط الإعادة الحالية ونتائجها مستقلان عن سجل V2 التاريخي بنافذة 7 أيام.
+
+**GIS** · وسيط خطأ تحديد المكان للإنذارات الخمسة المطابقة **142.8 بوحدة إحداثيات EPANET**. ملف GeoPackage يضم المواسير وحساسات الضغط والأحداث المسجّلة ومواقع الإنذارات المرشحة. افتحه في QGIS بإحداثيات الشبكة المحلية دون تعيين مرجع جغرافي مفترض.
+
+[GIS بصيغة GeoPackage](outputs/ltown_shadow_comparison/ltown_shadow.gpkg) · [التقييم](outputs/ltown_shadow_comparison/evaluation.json) · [الإنذارات المطابَقة وغير المطابَقة](outputs/ltown_shadow_comparison/candidate_alarms.csv) · [سجل المراقبة المضغوط](outputs/ltown_shadow_comparison/recovered_replay.csv.gz) · [سياسة الإنذار المثبّتة](outputs/ltown_shadow_comparison/policy.json)
+
+لتكرار تشغيل Recovery، استخدم بيئة Python فيها PyTorch وباقي الاعتماديات المذكورة في [حالة الاسترجاع](RECOVERY_STATUS.md). احفظ النتائج في مسار جديد.
+
+```powershell
+python src/ltown_shadow_replay.py --output outputs/ltown_shadow_rerun
+```
+
+## تقييمات L‑TOWN السابقة
 
 الجدول يعرض نتائج كشف بداية التسريب بنفس ترتيب مجموعات الاختبار في Final. رقم BattLeDIM 2019 مأخوذ من السجل التاريخي لـV2 بنافذة مطابقة **7 أيام**.
 
@@ -59,3 +83,4 @@ pip install -r requirements.txt
 python src/train_onset_detector.py
 python src/train_multiscale_localizer.py
 ```
+

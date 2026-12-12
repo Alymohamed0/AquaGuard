@@ -16,7 +16,33 @@
 
 [تقدير الفاقد](outputs/model_comparison/final_rate/evaluation.json) · [نتائج L-TOWN](outputs/model_comparison/ltown_onset/evaluation.json) · [مراجعة المعايرة](FIELD_REVIEW.md)
 
-## نتائج L‑TOWN / BattLeDIM
+## نتائج Shadow Mode على L‑TOWN
+
+أعدنا تشغيل سجلات BattLeDIM 2019 زمنيًا. سجّل كل مسار إنذارات مرشحة في وضع المراقبة الصامتة، وطابقنا كل إنذار مع حدث واحد بحد أقصى، من بداية التسريب وحتى 24 ساعة أو نهاية الحدث، أيهما أسبق. عدد الأحداث المسجّلة 19. دي إعادة تشغيل لسجلات شبكة سبق استخدامها في المشروع.
+
+| مسار المراقبة الصامتة | أحداث مكتشفة خلال 24 ساعة | بدايات إنذار غير مطابقة | Precision | Recall | F1 للأحداث | وسيط التأخير |
+|---|---:|---:|---:|---:|---:|---:|
+| Final · كاشف المراقبة الأساسي | 8 / 19 | 149 | 5.1% | 42.1% | 9.1% | 12 ساعة و25 دقيقة |
+| Final · كاشف بداية التسريب | 5 / 19 | 35 | 12.5% | 26.3% | **16.9%** | ساعتان و5 دقائق |
+| V2 Recovery · النموذجان المؤرشفان | 5 / 19 | 44 | 10.2% | 26.3% | 14.7% | 3 ساعات |
+
+كاشف بداية التسريب في Final أعطى أعلى F1 وأقل عدد إنذارات غير مطابقة في الإعادة دي. الكاشف الأساسي التقط 3 أحداث إضافية مقابل 114 بداية إنذار غير مطابقة زيادة.
+
+**GIS** · حدّد الكاشف الأساسي الربع الصحيح في **4 من 8** أحداث مطابقة. افتح ملف GeoPackage في QGIS لعرض المواسير وحساسات الضغط والأحداث المسجّلة، واستخدم حقل `final_quadrant_candidates` لعرض عدد الإنذارات المرشحة في كل ربع. الملف بإحداثيات EPANET المحلية ومرجع مكاني غير معرّف.
+
+[GIS بصيغة GeoPackage](outputs/ltown_shadow_comparison/ltown_shadow.gpkg) · [تقييم الكاشف الأساسي](outputs/ltown_shadow_comparison/evaluation.json) · [سجل المراقبة](outputs/ltown_shadow_comparison/final_replay.csv) · [الإنذارات المطابَقة وغير المطابَقة](outputs/ltown_shadow_comparison/candidate_alarms.csv) · [تقييم كاشف البداية](outputs/ltown_shadow_comparison/final_onset_evaluation.json) · [سجل إنذارات كاشف البداية](outputs/ltown_shadow_comparison/final_onset_candidates.csv)
+
+لتكرار التشغيل، استخدم Python بالاعتماديات المذكورة في المشروع. نفّذ الأوامر من مجلد Final واحفظ النتائج في مسار جديد.
+
+```powershell
+python src/shadow_replay.py --network ltown --benchmark-2019 --output outputs/ltown_shadow_rerun/final_replay.csv
+python src/ltown_inference.py --benchmark-2019 --output outputs/ltown_shadow_rerun/final_onset_raw.csv
+python src/compare_ltown_shadow.py --final-root . --recovery-root ../AquaGuard_V2_Recovery_Complete_Source --output-dir outputs/ltown_shadow_rerun
+```
+
+المقيّم يقرأ سجل Recovery الناتج من أمر التشغيل الموثّق في نسخته. المسارات في المثال تفترض مجلدين متجاورين زي GitHub.
+
+## تقييمات L‑TOWN السابقة
 
 الجدول يعرض كشف بداية التسريب على مستوى الحدث بنافذة مطابقة **24 ساعة**. عمود الإنذارات يحسب بدايات الإنذار غير المطابقة لأحداث مسجلة.
 
@@ -91,3 +117,4 @@ py -3.11 -m venv .venv
 - `legacy_app.py` يعرض أرشيف L-TOWN والمنوفية. التشغيل باستخدام `python -m streamlit run legacy_app.py`. ملفات 2019 نتائج أبحاث استكشافية سابقة. إصلاح التهيئة الزمنية أزال الملء بقراءات مستقبلية من الميزات القديمة. الأوزان المحفوظة أُنتجت قبل هذه الإصلاحات.
 - `BattLeDIM-master/` جُمّع من بيانات BattLeDIM الموجودة بجوار المشروع. جدول `leakages_info.yalm` نسخة مشتقة من قسم الأحداث في `dataset_configuration.yaml` بالصيغة التي تقرؤها السكربتات القديمة.
 - `augmentation/` يحفظ مولّد L-TOWN والداتا الصناعية الأصلية. سكربتات ST-GCN التاريخية تتطلب PyTorch بالإضافة إلى المتطلبات الأساسية. لتثبيت نسخة CPU، راجع [صفحة تثبيت PyTorch](https://pytorch.org/get-started/locally/).
+
