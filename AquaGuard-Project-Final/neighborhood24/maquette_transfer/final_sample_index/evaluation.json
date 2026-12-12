@@ -1,0 +1,31 @@
+{
+  "scenarios": 48,
+  "eligible_events": 36,
+  "physical_events": 40,
+  "detected": 12,
+  "unmatched": 183,
+  "precision": 0.06153846153846154,
+  "recall": 0.3333333333333333,
+  "f1": 0.1038961038961039,
+  "median_delay_min": 102.5,
+  "valid_fraction_post_commission": 0.5926408179012346,
+  "scenarios_with_valid_prediction": 48,
+  "coverage_blocks_full_evaluation": false,
+  "commissioning_failed_scenarios": 0,
+  "controls": {
+    "normal": {
+      "scenarios": 8,
+      "with_alarm": 8
+    },
+    "flush": {
+      "scenarios": 8,
+      "with_alarm": 8
+    }
+  },
+  "mode": "advisory_shadow",
+  "source_sha256": "f1566987cb07c9c341ff6a1feb0cfe6493e97b6b6d52850b99f95526348b4758",
+  "native_data_interval_seconds": 300,
+  "no_retraining": true,
+  "no_inserted_samples": true,
+  "original_clock": false
+}
