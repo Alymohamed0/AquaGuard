@@ -38,6 +38,49 @@
 python src/ltown_shadow_replay.py --output outputs/ltown_shadow_rerun
 ```
 
+## تأكيد قواعد الإنذار على مجموعة جديدة
+
+استخدمنا أول مجموعتين، 24 سيناريو لكل مجموعة، لضبط قواعد الإنذار فقط. اختبرنا شبكة صغيرة من العتبات وعدد القراءات المتتالية وزمن الانتظار بين الإنذارات. ثبّتنا اختيار كل نسخة قبل تشغيل مجموعة التأكيد الثالثة. تتكوّن مجموعة التأكيد من **30 سيناريو × 14 يومًا**، وفيها **35 تسريبًا** على مواسير لم تظهر في مجموعتي الضبط أو سجلات التدريب المتاحة. ما أعدناش تدريب النماذج.
+
+| المسار | تسريبات اتكشفت خلال 24 ساعة | إنذارات غير مطابقة | Precision | Recall | F1 | وسيط التأخير |
+|---|---:|---:|---:|---:|---:|---:|
+| **Final · الإعداد الأصلي** | **9 / 35** | **2** | **81.8%** | **25.7%** | **39.1%** | 5 س و30 د |
+| Final · التعديل المختار من التطوير | 9 / 35 | 3 | 75.0% | 25.7% | 38.3% | 6 س و30 د |
+| V2 Recovery · الإعداد الأصلي | 13 / 35 | 9 | 59.1% | 37.1% | 45.6% | 9 س و5 د |
+| **V2 Recovery · التعديل المختار من التطوير** | **13 / 35** | **8** | **61.9%** | **37.1%** | **46.4%** | 9 س و25 د |
+
+**Final:** إعداد بداية التسريب الأصلي هو الاختيار الموصى به. التعديل ما زوّدش الكشف وأضاف إنذارًا غير مطابق في مجموعة التأكيد.
+
+**V2 Recovery:** التعديل قلّل الإنذارات غير المطابقة بواحد مع نفس عدد التسريبات المكتشفة، وزوّد وسيط التأخير 20 دقيقة. هو أعلى F1 بين الإعدادات المختبرة في الدفعة دي، والتحسّن صغير وعلى شبكة محاكاة واحدة. التعديل متاح كسياسة Shadow قابلة لإعادة التجربة.
+
+تقييم الدفعة الثالثة استخدم نفس نافذة المطابقة وحدّ التدفق. الدفعة لا تشمل تسريبات Area C بعد استبعاد المواسير اللي ظهرت في السجلات السابقة. في GIS، حقول `final_onset_selected` و`recovery_selected` بتوضح التسريبات المطابقة بعد تطبيق التعديلات. طبقة `recovery_selected_candidates` تعرض مواقع الإنذارات المرشحة لسياسة Recovery المختارة.
+
+[مقارنة قبل وبعد](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_confirmation/policy_confirmation.json) · [سجل المرشحات](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_confirmation/policy_candidates.csv) · [ملف GIS](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_confirmation/ltown_epanet_shadow.gpkg) · [تدقيق الداتا](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_confirmation/AUDIT_REPORT.json) · [بيانات EPANET ZIP](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/augmentation/outputs/ltown_epanet_shadow_confirmation.zip) · [السياسات المثبّتة](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow/frozen_policy_candidates.json)
+
+## محاكاة EPANET ثم Shadow Mode
+
+شغّلنا شبكة L‑TOWN من ملف `BattLeDIM-master/L-TOWN.inp` في **EPANET 2.2**. ولّدنا مجموعتين مستقلتين، كل مجموعة فيها **24 سيناريو × 14 يومًا**، بتسجيل كل **5 دقائق** من 33 حساس ضغط و3 حساسات تدفق وحساس منسوب. تشمل السيناريوهات تغيّر الطلب ومنسوب الخزان، وتسريبات مفاجئة وتدريجية وإصلاح بعضها، مع ضوضاء وانقطاعات في القراءات.
+
+**اختيار الكاشف:** اخترنا كاشف بداية التسريب في Final بأعلى F1 على مجموعة التطوير (**53.1%**)، وثبّتنا الاختيار وبصمات ملفات النماذج قبل اختبار المجموعة الثانية. نتائج المجموعة دي اتسجلت بالإعدادات الأصلية قبل استخدامها لاحقًا ضمن مجموعتي الضبط لمرحلة التأكيد. الاختبار فيه **26 ماسورة تسريب** بدون تداخل مع مواسير التطوير أو سجلات التسريب السابقة المتاحة.
+
+### نتيجة الاختبار الأول قبل ضبط قواعد الإنذار
+
+| مسار Shadow Mode | تسريبات اتكشفت خلال 24 ساعة | إنذارات غير مطابقة | Precision | Recall | F1 | وسيط التأخير |
+|---|---:|---:|---:|---:|---:|---:|
+| Final · الكاشف الأساسي | 11 / 27 | 122 | 8.3% | 40.7% | 13.8% | 5 س و25 د |
+| **Final · كاشف بداية التسريب المثبّت** | **12 / 27** | **4** | **75.0%** | **44.4%** | **55.8%** | 10 س و32 د |
+| V2 Recovery · النموذجان المؤرشفان | 12 / 27 | 11 | 52.2% | 44.4% | 48.0% | 10 س و40 د |
+
+الـ27 تسريب تشمل 13 مفاجئًا و14 تدريجيًا. نافذة 24 ساعة تبدأ بعد بلوغ التدفق **1.5 م³/ساعة** لثلاث عينات متتالية، وتنتهي عند الإصلاح لو جه الأول. كل إنذار يطابق حدثًا واحدًا بحد أقصى. الكاشف المختار فوّت 15 من 27 حدثًا، وسجّل صفر إنذارات في 6 سيناريوهات التشغيل بدون تسريب. دي نتائج محاكاة على شبكة واحدة.
+
+**تدقيق الداتا:** كل فحوصات المجموعة الثانية عدّت، و3 سيناريوهات أُعيدت محاكاتها وطلّعت نفس القراءات. متوسط الضغط في التشغيل العادي كان قريب من مرجع BattLeDIM، ومتوسط التدفق كان أعلى. راجع تقارير التدقيق وملف المقارنة لكل حساس لمعرفة حجم الفرق.
+
+**GIS:** افتح GeoPackage في QGIS بإحداثيات EPANET المحلية. الطبقات تعرض المواسير وحساسات الضغط والتسريبات المحاكاة ومواقع إنذارات Recovery وأرباع إنذارات الكاشف الأساسي في Final. نقاط أرباع Final بتمثل مراكز الأرباع التقريبية.
+
+[نتائج الاختبار](https://github.com/Alymohamed0/AquaGuard/tree/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_holdout/evaluation.json) · [كل الأحداث](https://github.com/Alymohamed0/AquaGuard/tree/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_holdout/event_results.csv) · [سجل الإنذارات](https://github.com/Alymohamed0/AquaGuard/tree/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_holdout/candidate_alarms.csv) · [GIS](https://github.com/Alymohamed0/AquaGuard/tree/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_holdout/ltown_epanet_shadow.gpkg) · [مقارنة الحساسات](https://github.com/Alymohamed0/AquaGuard/tree/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_holdout/scada_quantiles.csv) · [اختيار الكاشف المثبّت](https://github.com/Alymohamed0/AquaGuard/tree/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow/frozen_selection.json)
+
+[داتا التطوير ZIP](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/augmentation/outputs/ltown_epanet_shadow_20261212.zip) · [داتا الاختبار ZIP](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/augmentation/outputs/ltown_epanet_shadow_holdout.zip) · [تدقيق الاختبار](https://github.com/Alymohamed0/AquaGuard/tree/main/AquaGuard-Project-Final/outputs/ltown_epanet_shadow_holdout/AUDIT_REPORT.json)
+
 ## تقييمات L‑TOWN السابقة
 
 الجدول يعرض نتائج كشف بداية التسريب بنفس ترتيب مجموعات الاختبار في Final. رقم BattLeDIM 2019 مأخوذ من السجل التاريخي لـV2 بنافذة مطابقة **7 أيام**.

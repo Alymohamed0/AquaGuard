@@ -1,0 +1,45 @@
+{
+  "selection_sha256": "0433d00808110a9eb60bbcdd0c6320496ce9b966cf0275afd11cb498b62c8024",
+  "versions": {
+    "final_onset": {
+      "baseline": {
+        "events": 35,
+        "detected": 9,
+        "unmatched": 2,
+        "precision": 0.8181818181818182,
+        "recall": 0.2571428571428571,
+        "f1": 0.391304347826087,
+        "median_delay_h": 5.5
+      },
+      "selected": {
+        "events": 35,
+        "detected": 9,
+        "unmatched": 3,
+        "precision": 0.75,
+        "recall": 0.2571428571428571,
+        "f1": 0.3829787234042553,
+        "median_delay_h": 6.5
+      }
+    },
+    "recovery": {
+      "baseline": {
+        "events": 35,
+        "detected": 13,
+        "unmatched": 9,
+        "precision": 0.5909090909090909,
+        "recall": 0.37142857142857144,
+        "f1": 0.45614035087719296,
+        "median_delay_h": 9.083333333333334
+      },
+      "selected": {
+        "events": 35,
+        "detected": 13,
+        "unmatched": 8,
+        "precision": 0.6190476190476191,
+        "recall": 0.37142857142857144,
+        "f1": 0.4642857142857143,
+        "median_delay_h": 9.416666666666666
+      }
+    }
+  }
+}

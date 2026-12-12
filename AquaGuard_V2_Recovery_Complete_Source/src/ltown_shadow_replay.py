@@ -66,7 +66,7 @@ def read_pressures(year, columns):
     return frame.loc[:, columns].replace([np.inf, -np.inf], np.nan).asfreq("5min")
 
 
-def replay(destination):
+def load_replay():
     torch.set_num_threads(4)
     models = Path(OUT_DIR)
     nominal = pd.read_pickle(models / "p_nom_week.pkl")
@@ -82,13 +82,17 @@ def replay(destination):
     static_offset = residuals.iloc[:2016].median().to_numpy(dtype=np.float32)
     scale_slow = slow_drop(residuals.iloc[:2016]).std().clip(lower=.03)
 
-    def run_year(pressures, residuals):
+    def run_year(pressures, residuals, allow_dropouts=False):
         features = causal_features(residuals, static_offset)
         prob_onset, _, _ = predict_onset(onset, features, np.zeros((len(features), 6), dtype=np.float32))
         prob_location, xy = predict_locations(location, features)
         slow = np.sort(slow_drop(residuals).div(scale_slow).clip(lower=0).to_numpy(), axis=1)[:, -3:].mean(axis=1)
-        # Require complete input over all multiscale history before emitting a candidate.
-        valid = pressures.notna().all(axis=1).rolling(864, min_periods=864).sum().eq(864)
+        if allow_dropouts:
+            # Synthetic SCADA includes burst loss. Mask inadequate samples after warm-up.
+            valid = pressures.notna().sum(axis=1).ge(25)
+            valid.iloc[:863] = False
+        else:
+            valid = pressures.notna().all(axis=1).rolling(864, min_periods=864).sum().eq(864)
         return pd.DataFrame({
             "valid": valid, "onset_score": np.where(valid, prob_onset, np.nan),
             "location_score": np.where(valid, prob_location, np.nan),
@@ -96,6 +100,11 @@ def replay(destination):
             "x": xy[:, 0] * scale[0] + origin[0], "y": xy[:, 1] * scale[1] + origin[1],
         }, index=pressures.index)
 
+    return nominal, run_year, calibration, residuals
+
+
+def replay(destination):
+    nominal, run_year, calibration, residuals = load_replay()
     print("Replaying 2018 SCADA for calibration", flush=True)
     validation = run_year(calibration, residuals).loc["2018-07-01":]
     events = parse_leakages_info(Path(DATA_DIR) / "leakages_info.yalm")

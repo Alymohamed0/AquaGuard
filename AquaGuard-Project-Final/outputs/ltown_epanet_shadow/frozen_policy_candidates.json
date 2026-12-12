@@ -1,0 +1,109 @@
+{
+  "criteria": "Maximize worst development-set F1, then pooled F1, then fewer unmatched. Require at least one point of pooled F1 gain and no development-set F1 loss.",
+  "development_data": {
+    "ltown_epanet_shadow": "b49bc76a12524768bf483a672952227ecaec12d995e4d8bed7c27e761dc3511c",
+    "ltown_epanet_shadow_holdout": "27513423b4a9c1c1ecdf90b3e3384e57c09751df8120c72f03a4564a6761fb09"
+  },
+  "versions": {
+    "final_onset": {
+      "baseline": {
+        "threshold": 0.36,
+        "min_samples": 1,
+        "cooldown_hours": 32
+      },
+      "selected": {
+        "threshold": 0.3,
+        "min_samples": 2,
+        "cooldown_hours": 32
+      },
+      "baseline_development": [
+        {
+          "events": 29,
+          "detected": 13,
+          "unmatched": 7,
+          "precision": 0.65,
+          "recall": 0.4482758620689655,
+          "f1": 0.5306122448979592
+        },
+        {
+          "events": 27,
+          "detected": 12,
+          "unmatched": 4,
+          "precision": 0.75,
+          "recall": 0.4444444444444444,
+          "f1": 0.5581395348837209
+        }
+      ],
+      "selected_development": [
+        {
+          "events": 29,
+          "detected": 14,
+          "unmatched": 7,
+          "precision": 0.6666666666666666,
+          "recall": 0.4827586206896552,
+          "f1": 0.56
+        },
+        {
+          "events": 27,
+          "detected": 13,
+          "unmatched": 4,
+          "precision": 0.7647058823529411,
+          "recall": 0.48148148148148145,
+          "f1": 0.5909090909090909
+        }
+      ]
+    },
+    "recovery": {
+      "baseline": {
+        "threshold": 0.85,
+        "slow_threshold": 8.5,
+        "min_samples": 12,
+        "cooldown_hours": 120,
+        "onset_weight": 0.5
+      },
+      "selected": {
+        "threshold": 0.9,
+        "slow_threshold": 10.0,
+        "min_samples": 6,
+        "cooldown_hours": 120,
+        "onset_weight": 0.5
+      },
+      "baseline_development": [
+        {
+          "events": 29,
+          "detected": 13,
+          "unmatched": 8,
+          "precision": 0.6190476190476191,
+          "recall": 0.4482758620689655,
+          "f1": 0.52
+        },
+        {
+          "events": 27,
+          "detected": 12,
+          "unmatched": 11,
+          "precision": 0.5217391304347826,
+          "recall": 0.4444444444444444,
+          "f1": 0.48
+        }
+      ],
+      "selected_development": [
+        {
+          "events": 29,
+          "detected": 13,
+          "unmatched": 6,
+          "precision": 0.6842105263157895,
+          "recall": 0.4482758620689655,
+          "f1": 0.5416666666666666
+        },
+        {
+          "events": 27,
+          "detected": 12,
+          "unmatched": 6,
+          "precision": 0.6666666666666666,
+          "recall": 0.4444444444444444,
+          "f1": 0.5333333333333333
+        }
+      ]
+    }
+  }
+}
