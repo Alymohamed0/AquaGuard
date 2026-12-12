@@ -1,5 +1,11 @@
 # AquaGuard
 
+## Neighborhood100 · تجربة مستقلة
+
+شبكة محاكاة لـ100 بيت، بدفعة EPANET للتدريب والضبط ودفعة مستقلة لاختبار Shadow Mode.
+
+[مجلد التجربة](Neighborhood100/README.md) · [نتائج الاختبار](Neighborhood100/RESULTS.md) · [ملف GIS](Neighborhood100/gis/Neighborhood100.gpkg)
+
 ## أحدث تجربة · Neighborhood24
 
 شبكة مياه تجريبية لـ**24 بيت** في **3 مناطق**. شغّلنا **192 سيناريو EPANET**، وخصّصنا **48 سيناريو** على مواسير منفصلة لاختبار المراقبة الصامتة.

@@ -1,0 +1,43 @@
+{
+  "events": 25,
+  "detected": 22,
+  "unmatched": 0,
+  "precision": 1.0,
+  "recall": 0.88,
+  "f1": 0.9361702127659575,
+  "mode": "advisory_shadow",
+  "scenarios": 36,
+  "physical_events": 30,
+  "median_delay_min": 135.0,
+  "unmatched_per_24h_whole_network": 0.0,
+  "valid_after_commissioning": 0.8856095679012346,
+  "by_type": {
+    "abrupt": {
+      "size": 9,
+      "sum": 9
+    },
+    "gradual": {
+      "size": 10,
+      "sum": 7
+    },
+    "intermittent": {
+      "size": 6,
+      "sum": 6
+    }
+  },
+  "controls": {
+    "normal": {
+      "scenarios": 6,
+      "with_alarm": 0,
+      "unmatched_starts": 0
+    },
+    "flushing": {
+      "scenarios": 6,
+      "with_alarm": 0,
+      "unmatched_starts": 0
+    }
+  },
+  "test_sha256": "91ed50fa1586fbf3089a4cae3c8f0f4776a165828952fb2ae35b8d5a2c6e18b0",
+  "frozen_model_sha256": "d6269bcaa9eacb2fd274110109e16d1b66012ae2ed0d938848cfc40c5a58a65c",
+  "frozen_policy_sha256": "ca7ae0e4d6d0a91d7db8b00d207ff343a61100fd7a3766a4d2c56704ee79c7fc"
+}

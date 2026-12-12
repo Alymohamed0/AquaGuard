@@ -1,0 +1,26 @@
+{
+  "gis": {
+    "homes": 100,
+    "zones": 4,
+    "pipes": 233
+  },
+  "isolation": {
+    "development_scenarios": 96,
+    "test_scenarios": 36,
+    "shared_scenarios": 0,
+    "shared_leak_pipes": 0,
+    "model_frozen_before_test": true
+  },
+  "reproduction": {
+    "scenario": "test-001",
+    "sensor_rows_reproduced": 576,
+    "features_pass_causal_prefix": true
+  },
+  "shadow_replayed": {
+    "scenarios": 36,
+    "events": 25,
+    "detected": 22,
+    "unmatched": 0,
+    "f1": 0.9361702127659575
+  }
+}

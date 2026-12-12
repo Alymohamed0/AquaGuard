@@ -1,0 +1,45 @@
+{
+  "dataset": "shadow_test",
+  "rows": 20736,
+  "scenarios_by_split": {
+    "test": 36
+  },
+  "scenario_modes": {
+    "normal": 6,
+    "abrupt": 6,
+    "gradual": 6,
+    "intermittent": 6,
+    "two_leaks": 6,
+    "flushing": 6
+  },
+  "physical_leaks": 30,
+  "epanet": "2.2",
+  "record_seconds": 300,
+  "hours_per_scenario": 48,
+  "min_pressure_m": 23.217744010732098,
+  "max_mass_balance_m3h": 7.311484750971431e-11,
+  "leak_pipes_by_split": {
+    "test": [
+      "A_P02",
+      "A_P11",
+      "A_P23",
+      "A_P29",
+      "B_P02",
+      "B_P11",
+      "B_P14",
+      "B_P17",
+      "B_P26",
+      "C_P05",
+      "C_P14",
+      "C_P17",
+      "C_P23",
+      "C_P26",
+      "D_P02",
+      "D_P14",
+      "D_P20",
+      "D_P26",
+      "D_P29"
+    ]
+  },
+  "frozen_policy_before_generation_sha256": "ca7ae0e4d6d0a91d7db8b00d207ff343a61100fd7a3766a4d2c56704ee79c7fc"
+}
