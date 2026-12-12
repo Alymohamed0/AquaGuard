@@ -1,0 +1,55 @@
+{
+  "engine": "EPANET 2.2",
+  "homes": 24,
+  "zones": 3,
+  "pipes": 52,
+  "counts": {
+    "train": 96,
+    "validation": 48,
+    "test": 48
+  },
+  "scenario_modes": {
+    "normal": 32,
+    "abrupt": 32,
+    "gradual": 32,
+    "intermittent": 32,
+    "double": 32,
+    "flush": 32
+  },
+  "rows": 110592,
+  "sample_interval_seconds": 300,
+  "min_pressure_m": 23.31030770265975,
+  "max_mass_balance_error_m3h": 5.896672039540363e-11,
+  "split_pipes": {
+    "train": [
+      "AR0",
+      "AR2",
+      "AR4",
+      "AR6",
+      "BR0",
+      "BR2",
+      "BR4",
+      "BR6",
+      "CR0",
+      "CR2",
+      "CR4",
+      "CR6"
+    ],
+    "validation": [
+      "AR1",
+      "AR5",
+      "BR1",
+      "BR5",
+      "CR1",
+      "CR5"
+    ],
+    "test": [
+      "AR3",
+      "AR7",
+      "BR3",
+      "BR7",
+      "CR3",
+      "CR7"
+    ]
+  }
+}

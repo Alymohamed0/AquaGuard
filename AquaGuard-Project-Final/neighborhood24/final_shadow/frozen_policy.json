@@ -1,0 +1,25 @@
+{
+  "name": "Final",
+  "score": "balance_1h",
+  "threshold": 0.095,
+  "persistence_5min_samples": 18,
+  "release_5min_samples": 24,
+  "validation": {
+    "events": 38,
+    "detected": 38,
+    "unmatched": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "fit_split": null,
+  "selection_split": "validation",
+  "test_pipe_ids": [
+    "AR3",
+    "AR7",
+    "BR3",
+    "BR7",
+    "CR3",
+    "CR7"
+  ]
+}

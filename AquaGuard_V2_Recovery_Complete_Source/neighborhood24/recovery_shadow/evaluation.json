@@ -1,0 +1,38 @@
+{
+  "events": 36,
+  "detected": 36,
+  "unmatched": 3,
+  "precision": 0.9230769230769231,
+  "recall": 1.0,
+  "f1": 0.96,
+  "median_delay_min": 95.0,
+  "scenarios": 48,
+  "all_physical_leaks": 40,
+  "unscored_below_0_10_m3h": 4,
+  "valid_zone_sample_fraction": 0.7276957947530864,
+  "controls": {
+    "normal": {
+      "scenarios": 8,
+      "with_any_alarm": 0
+    },
+    "flush": {
+      "scenarios": 8,
+      "with_any_alarm": 0
+    }
+  },
+  "by_type": {
+    "abrupt": {
+      "events": 14,
+      "detected": 14
+    },
+    "gradual": {
+      "events": 15,
+      "detected": 15
+    },
+    "intermittent": {
+      "events": 7,
+      "detected": 7
+    }
+  },
+  "mode": "advisory_shadow"
+}

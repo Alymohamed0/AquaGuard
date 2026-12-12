@@ -1,0 +1,21 @@
+{
+  "events": 36,
+  "detected": 36,
+  "unmatched": 3,
+  "precision": 0.9230769230769231,
+  "recall": 1.0,
+  "f1": 0.96,
+  "median_delay_min": 105.0,
+  "valid_zone_fraction_after_commissioning": 0.9450552983539094,
+  "conditions": "Replay of same held-out simulations, with one three-hour meter outage per scenario and two five-minute delayed house meters per zone.",
+  "controls": {
+    "normal": {
+      "scenarios": 8,
+      "with_any_alarm": 0
+    },
+    "flush": {
+      "scenarios": 8,
+      "with_any_alarm": 0
+    }
+  }
+}
