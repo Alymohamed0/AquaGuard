@@ -1,7 +1,0 @@
-{
-  "scenario_count": 3,
-  "dropout_episodes": 890,
-  "missing_cells": 10221,
-  "matches_masks": true,
-  "config": "augmentation/configs/field_shadow_v1.yaml"
-}

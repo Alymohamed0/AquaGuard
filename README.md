@@ -1,17 +1,17 @@
-# AquaGuard
+# AquaGuard · Neighborhood24
 
-## أحدث تجربة · Neighborhood24
+تجربة لاكتشاف تسريب المياه في شبكة **24 بيتًا** باستخدام EPANET وShadow Mode. التصميم يضم **3 مناطق × 8 بيوت**، وملفات GIS قابلة للفتح في QGIS.
 
-شبكة مياه تجريبية لـ**24 بيت** في **3 مناطق**. شغّلنا **192 سيناريو EPANET**، وخصّصنا **48 سيناريو** على مواسير منفصلة لاختبار المراقبة الصامتة.
+| النسخة | طريقة الكشف | الملفات |
+|---|---|---|
+| [Final](Final/README.md) | موازنة تدفق المنطقة باستخدام عداد الدخول وعدادات البيوت | [جدول النتائج](Final/results/README.md) · [GIS للاختبار](Final/results/Neighborhood24_Shadow.gpkg) |
+| [Recovery](Recovery/README.md) | نموذج HistGradientBoosting مدرّب على فرق التدفق وإشارات الضغط | [جدول النتائج](Recovery/results/README.md) · [GIS للاختبار](Recovery/results/Neighborhood24_Shadow.gpkg) · [الموديل](Recovery/results/detector.joblib) |
 
-- [نتائج Final لشبكة 24 بيت](Neighborhood24-Final-Results.md)
-- [نتائج V2 Recovery لشبكة 24 بيت](Neighborhood24-Recovery-Results.md)
-- [تصميم الشبكة وملفات GIS وEPANET والداتا](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/neighborhood24/DESIGN.md)
+كل نسخة قابلة للتشغيل لوحدها، وجواها `simulation/` للشبكة والداتا، و`src/` للكود، و`results/` للسياسة المثبّتة وسجلات الإنذار والتقييم.
 
-لكل نسخة جدول نتائج مستقل، وروابط ملف GIS وسجل الإنذارات والتقييم. أرقام التجربة من محاكاة شبكة فيها عدادات دخول للمناطق وعدادات خدمة للبيوت.
+## الاختبار
 
-## الماكيت والتجارب السابقة
+**192 سيناريو EPANET** بقراءة كل خمس دقايق. اخترنا القواعد قبل تقييم **48 سيناريو اختبار** على مواسير تسريب مستبعدة من التدريب والضبط. التقييم الأساسي يشمل **36 من 40 تسريبًا** وصلت إلى حد **0.10 م³/ساعة**. الـ4 الأصغر موثّقة في سجل الأحداث.
 
-- [README نسخة Final](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/README.md) · [تجربة L‑TOWN المؤرشفة](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/L-TOWN-EXPERIMENT.md)
-- [README نسخة V2 Recovery](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard_V2_Recovery_Complete_Source/README.md) · [تجربة L‑TOWN المؤرشفة](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard_V2_Recovery_Complete_Source/L-TOWN-EXPERIMENT.md)
+الأرقام تخص المحاكاة وبتعتمد على تزامن عدادات دخول المناطق وعدادات خدمة البيوت. التحقق الميداني وقياس التسريبات تحت حد التقييم يظلّوا خطوات منفصلة.
 

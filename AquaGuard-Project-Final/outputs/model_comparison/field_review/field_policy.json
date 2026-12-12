@@ -1,8 +1,0 @@
-{
-  "threshold": 0.13,
-  "persist": 2,
-  "cadence_s": 5,
-  "mode": "shadow",
-  "method": "flow_aware_gis_residual",
-  "selection": "validation"
-}
