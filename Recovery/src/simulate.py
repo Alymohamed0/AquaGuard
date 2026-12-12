@@ -183,9 +183,13 @@ def simulate(spec, temp):
 
 def main(output):
     output.mkdir(parents=True,exist_ok=False)
+    network_dir=output/"network"
+    data_dir=output/"data"
+    network_dir.mkdir()
+    data_dir.mkdir()
     network,_=build()
-    wntr.network.write_inpfile(network,str(output/"Neighborhood24.inp"),units="CMH",version=2.2)
-    create_base_map(output/"Neighborhood24.gpkg",network,[name[2:] for name in SENSORS])
+    wntr.network.write_inpfile(network,str(network_dir/"Neighborhood24.inp"),units="CMH",version=2.2)
+    create_base_map(network_dir/"Neighborhood24.gpkg",network,[name[2:] for name in SENSORS])
     specs,labels,records,hydraulics=[],[],[],[]
     with tempfile.TemporaryDirectory(prefix="neighborhood24_") as tmp:
         for split,count in DEMANDS.items():
@@ -198,10 +202,10 @@ def main(output):
                 hydraulics.append({"scenario":s["scenario"],"split":split,"minimum_pressure_m":min_pressure,
                                    "maximum_balance_error_m3h":max_balance})
             print(split,count,flush=True)
-    pd.concat(records,ignore_index=True).to_parquet(output/"telemetry.parquet",index=False,compression="zstd")
-    pd.DataFrame(labels).to_csv(output/"leaks.csv",index=False)
-    pd.DataFrame(hydraulics).to_csv(output/"hydraulic_audit.csv",index=False)
-    with (output/"scenarios.jsonl").open("x",encoding="utf-8") as handle:
+    pd.concat(records,ignore_index=True).to_parquet(data_dir/"telemetry.parquet",index=False,compression="zstd")
+    pd.DataFrame(labels).to_csv(data_dir/"leaks.csv",index=False)
+    pd.DataFrame(hydraulics).to_csv(data_dir/"hydraulic_audit.csv",index=False)
+    with (data_dir/"scenarios.jsonl").open("x",encoding="utf-8") as handle:
         for s in specs:
             handle.write(json.dumps(s)+"\n")
     pipe_sets={split:{l["pipe"] for l in labels if l["split"]==split} for split in DEMANDS}
@@ -211,7 +215,7 @@ def main(output):
            "sample_interval_seconds":DT,"min_pressure_m":min(r["minimum_pressure_m"] for r in hydraulics),
            "max_mass_balance_error_m3h":max(r["maximum_balance_error_m3h"] for r in hydraulics),
            "split_pipes":{split:sorted(pipes) for split,pipes in pipe_sets.items()}}
-    (output/"simulation_audit.json").write_text(json.dumps(audit,indent=2)+"\n",encoding="utf-8")
+    (data_dir/"simulation_audit.json").write_text(json.dumps(audit,indent=2)+"\n",encoding="utf-8")
     print(audit,flush=True)
 
 

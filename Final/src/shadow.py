@@ -156,10 +156,10 @@ def run(data,final_output,recovery_output,resume_frozen=False):
     if resume_frozen:
         entries=[]
         for output in (final_output,recovery_output):
-            saved=json.loads((output/"frozen_policy.json").read_bytes())
+            saved=json.loads((output/"models/frozen_policy.json").read_bytes())
             policy=tuple(saved[k] for k in ("threshold","persistence_5min_samples","release_5min_samples"))
             entries.append((saved["name"],output,saved["score"],policy,saved["validation"]))
-        model=joblib.load(recovery_output/"detector.joblib")["model"]
+        model=joblib.load(recovery_output/"models/detector.joblib")["model"]
     else:
         valid=x.valid
         train=x.loc[x.split.eq("train")&valid]
@@ -176,9 +176,11 @@ def run(data,final_output,recovery_output,resume_frozen=False):
                  ("Recovery",recovery_output,"ml_score",recovered_policy,recovered_val)]
         for name,output,score,policy,validation in entries:
             output.mkdir(parents=True,exist_ok=False)
+            (output/"models").mkdir()
+            (output/"results").mkdir()
             if name=="Recovery":
-                joblib.dump({"model":model,"features":FEATURES}, output/"detector.joblib",compress=3)
-            (output/"frozen_policy.json").write_text(json.dumps({"name":name,"score":score,"threshold":policy[0],
+                joblib.dump({"model":model,"features":FEATURES}, output/"models/detector.joblib",compress=3)
+            (output/"models/frozen_policy.json").write_text(json.dumps({"name":name,"score":score,"threshold":policy[0],
                 "persistence_5min_samples":policy[1],"release_5min_samples":policy[2],
                 "validation":validation,"fit_split":"train" if name=="Recovery" else None,
                 "selection_split":"validation","test_pipe_ids":sorted(pipe_sets["test"])},indent=2),encoding="utf-8")
@@ -188,7 +190,8 @@ def run(data,final_output,recovery_output,resume_frozen=False):
     test["ml_score"]=model.predict_proba(test[FEATURES])[:,1]
     test_events=events.loc[events.split.eq("test")]
     test_specs=[s for s in specs if s["split"]=="test"]
-    for name,output,score,policy,validation in entries:
+    for name,package,score,policy,validation in entries:
+        output=package/"results"
         m,alarms,matches=evaluate(test,test_events,score,policy,True)
         m["scenarios"]=len(test_specs)
         m["all_physical_leaks"]=len(test_events)

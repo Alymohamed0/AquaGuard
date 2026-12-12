@@ -11,12 +11,12 @@ import wntr
 from network_gis import geometry
 
 
-def export(data, results):
+def export(network_dir, results):
     target=results/"Neighborhood24_Shadow.gpkg"
     if target.exists():
         raise FileExistsError(target)
-    shutil.copyfile(data/"Neighborhood24.gpkg",target)
-    network=wntr.network.WaterNetworkModel(str(data/"Neighborhood24.inp"))
+    shutil.copyfile(network_dir/"Neighborhood24.gpkg",target)
+    network=wntr.network.WaterNetworkModel(str(network_dir/"Neighborhood24.inp"))
     events=pd.read_csv(results/"event_results.csv")
     with closing(sqlite3.connect(target)) as db, db:
         db.execute("ALTER TABLE recorded_events ADD COLUMN scenario TEXT")
@@ -39,8 +39,8 @@ def export(data, results):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data",type=Path,required=True)
+    parser.add_argument("--network",type=Path,required=True)
     parser.add_argument("--results",type=Path,required=True)
     args=parser.parse_args()
-    export(args.data,args.results)
+    export(args.network,args.results)
 

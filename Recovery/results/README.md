@@ -11,6 +11,6 @@
 
 الـ36 تسريب تشمل **14 مفاجئًا، و15 تدريجيًا، و7 متقطعة**. الاختبار الكامل فيه **40 تسريبًا**، منها 4 أقل من حد التقييم **0.10 م³/ساعة**. صفر إنذارات في 8 سيناريوهات تشغيل بدون تسريب و8 سيناريوهات غسيل شبكة. اختبار التعطل أعاد تشغيل نفس الدفعة، مع فصل عداد 3 ساعات في كل سيناريو وتأخير عدادين في كل منطقة 5 دقائق. الأرقام من محاكاة EPANET. مستوى الدقة يخص تحديد **المنطقة** وتوقيت الإنذار. GeoPackage بيوضح مواقع التسريبات الحقيقية من المحاكاة، وحالة مطابقة إنذار كل حدث.
 
-[ملف GIS الخاص بالنتائج](Neighborhood24_Shadow.gpkg) · [الأرقام](evaluation.json) · [كل الأحداث](event_results.csv) · [الإنذارات](alarm_candidates.csv) · [سجل Shadow](shadow_log.parquet) · [السياسة المثبّتة](frozen_policy.json) · [اختبار التعطل](stress_evaluation.json) · [النموذج الجديد](detector.joblib)
+[ملف GIS الخاص بالنتائج](Neighborhood24_Shadow.gpkg) · [الأرقام](evaluation.json) · [كل الأحداث](event_results.csv) · [الإنذارات](alarm_candidates.csv) · [سجل Shadow](shadow_log.parquet) · [السياسة المثبّتة](../models/frozen_policy.json) · [اختبار التعطل](stress_evaluation.json) · [النموذج الجديد](../models/detector.joblib)
 
 [تصميم الشبكة وطريقة إعادة التشغيل](../README.md)

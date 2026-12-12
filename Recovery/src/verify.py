@@ -28,7 +28,7 @@ def test_stress(telemetry):
     return out
 
 
-def verify(data,final,recovery):
+def verify(data,network_dir,final,recovery):
     raw=pd.read_parquet(data/"telemetry.parquet")
     events=pd.read_csv(data/"leaks.csv")
     test=raw.loc[raw.split.eq("test")].copy()
@@ -36,7 +36,7 @@ def verify(data,final,recovery):
     test_specs=[s for s in specs if s["split"]=="test"]
     assert len(test_specs)==48
     assert test.scenario.nunique()==48 and raw.scenario.nunique()==192
-    with sqlite3.connect(data/"Neighborhood24.gpkg") as db:
+    with sqlite3.connect(network_dir/"Neighborhood24.gpkg") as db:
         assert db.execute("pragma integrity_check").fetchone()==("ok",)
         assert not db.execute("pragma foreign_key_check").fetchall()
         assert db.execute("select count(*) from homes").fetchone()[0]==24
@@ -55,13 +55,13 @@ def verify(data,final,recovery):
     pd.testing.assert_frame_equal(earlier,later)
     test_events=events.loc[events.split.eq("test")]
     stressed=pd.concat([features(group) for _,group in test_stress(test).groupby("scenario",sort=True)],ignore_index=True)
-    model=joblib.load(recovery/"detector.joblib")["model"]
+    model=joblib.load(recovery/"models/detector.joblib")["model"]
     stressed["ml_score"]=model.predict_proba(stressed[FEATURES])[:,1]
     for name,path in (("Final",final),("Recovery",recovery)):
-        policy=json.loads((path/"frozen_policy.json").read_bytes())
-        saved=json.loads((path/"evaluation.json").read_bytes())
-        alarms=pd.read_csv(path/"alarm_candidates.csv",keep_default_na=False)
-        event_results=pd.read_csv(path/"event_results.csv")
+        policy=json.loads((path/"models/frozen_policy.json").read_bytes())
+        saved=json.loads((path/"results/evaluation.json").read_bytes())
+        alarms=pd.read_csv(path/"results/alarm_candidates.csv",keep_default_na=False)
+        event_results=pd.read_csv(path/"results/event_results.csv")
         assert len(alarms)==saved["detected"]+saved["unmatched"]
         assert int(alarms.matched_pipe.ne("").sum())==int(event_results.detected.sum())==saved["detected"]
         assert abs(saved["f1"]-2*saved["detected"]/(saved["events"]+len(alarms)))<1e-12
@@ -70,8 +70,8 @@ def verify(data,final,recovery):
         m["valid_zone_fraction_after_commissioning"]=float(stressed.loc[stressed.step.ge(WARM),"valid"].mean())
         m["conditions"]="Replay of same held-out simulations, with one three-hour meter outage per scenario and two five-minute delayed house meters per zone."
         m["controls"]=summarize_controls(alarms,test_specs)
-        stress=path/"stress_evaluation.json"
-        csv=path/"stress_alarm_candidates.csv"
+        stress=path/"results/stress_evaluation.json"
+        csv=path/"results/stress_alarm_candidates.csv"
         if stress.exists():
             assert m==json.loads(stress.read_bytes()), f"Stress replay mismatch: {name}"
             old=pd.read_csv(csv,keep_default_na=False)
@@ -88,8 +88,9 @@ def verify(data,final,recovery):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data",type=Path,required=True)
+    parser.add_argument("--network",type=Path,required=True)
     parser.add_argument("--final-output",type=Path,required=True)
     parser.add_argument("--recovery-output",type=Path,required=True)
     args=parser.parse_args()
-    verify(args.data,args.final_output,args.recovery_output)
+    verify(args.data,args.network,args.final_output,args.recovery_output)
 

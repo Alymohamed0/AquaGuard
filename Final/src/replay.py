@@ -14,7 +14,7 @@ from verify import test_stress
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(data, frozen, output, stress=False):
+def run(data, network_dir, frozen, output, stress=False):
     output.mkdir(parents=True, exist_ok=False)
     policy = json.loads((frozen / "frozen_policy.json").read_bytes())
     telemetry = pd.read_parquet(data / "telemetry.parquet")
@@ -45,16 +45,17 @@ def run(data, frozen, output, stress=False):
     alarms.assign(mode="advisory_shadow").to_csv(output / "alarm_candidates.csv", index=False)
     x[["scenario", "zone", "step", "valid", policy["score"]]].rename(columns={policy["score"]: "score"}).assign(
         mode="advisory_shadow").to_parquet(output / "shadow_log.parquet", index=False, compression="zstd")
-    export(data, output)
+    export(network_dir, output)
     print(policy["name"], json.dumps(summary), flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "simulation")
-    parser.add_argument("--frozen", type=Path, default=ROOT / "results")
+    parser.add_argument("--data", type=Path, default=ROOT / "data")
+    parser.add_argument("--network", type=Path, default=ROOT / "network")
+    parser.add_argument("--frozen", type=Path, default=ROOT / "models")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--stress", action="store_true")
     args = parser.parse_args()
-    run(args.data, args.frozen, args.output, args.stress)
+    run(args.data, args.network, args.frozen, args.output, args.stress)
 
