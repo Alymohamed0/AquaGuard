@@ -1,0 +1,13 @@
+wntr==1.5.0
+six>=1.16,<2
+pandas>=2.2,<3
+numpy>=2.2.6,<3
+scikit-learn==1.9.1
+networkx>=3,<4
+openpyxl>=3.1,<4
+plotly>=6,<8
+streamlit>=1.53,<2
+pyarrow>=16
+PyYAML>=6,<7
+joblib>=1.4,<2
+pyserial>=3.5,<4

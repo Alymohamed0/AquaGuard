@@ -1,0 +1,74 @@
+{
+  "source": "original archived maquette_engine.py; original GeoPackage",
+  "scope": "fixed 16 GIS scenarios, 48 zone tests, simulation only",
+  "archive_as_is": {
+    "tp": 10,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091
+  },
+  "archive_predictions_rescored": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 36,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "geometry": {
+    "nodes": 25,
+    "pipes": 27,
+    "zones": 3,
+    "devices": 16
+  },
+  "reproduction": {
+    "0.0": {
+      "adaptive": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fixed_uncalibrated": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "0.18": {
+      "adaptive": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fixed_uncalibrated": {
+        "tp": 12,
+        "fp": 36,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4
+      }
+    }
+  },
+  "limitations": "Constant bias reconstruction, not recovered historical drift script; no hardware validation.",
+  "source_hashes": {
+    "src\\maquette_engine.py": "8ab3827f0fa063e9188faa4cda8da880bc8fca71310f58e0952c96a802200c70",
+    "gis_maquette\\Smart_Water_Maket_v2_3.gpkg": "04cb4b1e9999d800881045404d703800d68e17ec0f81fed5ac7d15ddfd974e09"
+  }
+}

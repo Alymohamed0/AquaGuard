@@ -1,0 +1,63 @@
+{
+  "engine": "EPANET 2.2 via WNTR",
+  "scenarios": 24,
+  "scenario_categories": {
+    "single_leak": 11,
+    "normal": 6,
+    "multi_leak": 7
+  },
+  "hours_per_scenario": 336,
+  "report_step_seconds": 300,
+  "rejected_attempts": 0,
+  "physical_leaks": 27,
+  "physical_leak_types": {
+    "abrupt": 13,
+    "gradual": 14
+  },
+  "observable_leaks": 27,
+  "match_hours": 24,
+  "pipes_in_prior_leak_registries": 0,
+  "distinct_evaluation_pipes": 26,
+  "models": {
+    "final_continuous": {
+      "samples": 8064,
+      "valid_samples": 7632,
+      "events": 27,
+      "matched": 11,
+      "unmatched_alarms": 122,
+      "precision": 0.08270676691729323,
+      "recall": 0.4074074074074074,
+      "event_f1": 0.1375,
+      "median_delay_hours": 5.416666666666667,
+      "no_leak_scenarios_with_candidate": 0,
+      "no_leak_scenarios": 6
+    },
+    "final_onset": {
+      "samples": 8064,
+      "valid_samples": 7632,
+      "events": 27,
+      "matched": 12,
+      "unmatched_alarms": 4,
+      "precision": 0.75,
+      "recall": 0.4444444444444444,
+      "event_f1": 0.5581395348837209,
+      "median_delay_hours": 10.541666666666668,
+      "no_leak_scenarios_with_candidate": 0,
+      "no_leak_scenarios": 6
+    },
+    "recovery": {
+      "samples": 96768,
+      "valid_samples": 76056,
+      "events": 27,
+      "matched": 12,
+      "unmatched_alarms": 11,
+      "precision": 0.5217391304347826,
+      "recall": 0.4444444444444444,
+      "event_f1": 0.48,
+      "median_delay_hours": 10.666666666666668,
+      "no_leak_scenarios_with_candidate": 0,
+      "no_leak_scenarios": 6
+    }
+  },
+  "frozen_selection": "final_onset"
+}

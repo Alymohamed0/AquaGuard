@@ -1,0 +1,41 @@
+{
+  "n_requested": 300,
+  "n_accepted": 293,
+  "n_rejected_attempts": 42,
+  "wall_time_s": 1006.6163465976715,
+  "reserved_real_leak_pipes": [
+    "p123",
+    "p142",
+    "p193",
+    "p257",
+    "p277",
+    "p280",
+    "p331",
+    "p426",
+    "p427",
+    "p455",
+    "p514",
+    "p523",
+    "p586",
+    "p653",
+    "p654",
+    "p680",
+    "p710",
+    "p721",
+    "p762",
+    "p800",
+    "p810",
+    "p827",
+    "p879"
+  ],
+  "scada_enabled": true,
+  "calibration": {
+    "demand_scale": 0.88,
+    "flow_scale": 1.0,
+    "flow_offset_m3h": 0.0,
+    "pressure_offset_m": 0.0
+  },
+  "record_hours": 720,
+  "n_sensor_dropout_events": 0,
+  "distinct_leak_pipes": 416
+}

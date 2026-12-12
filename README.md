@@ -1,35 +1,17 @@
-# AquaGuard · Neighborhood24
+# AquaGuard
 
-مشروع Shadow Mode لاكتشاف تسريبات شبكة مياه تجريبية بتخدم **24 بيت في 3 مناطق**. التجربة فيها **192 سيناريو EPANET**، منها **48 سيناريو اختبار** على مواسير تسريب مستبعدة من التدريب والضبط.
+## أحدث تجربة · Neighborhood24
 
-## نتائج Final
+شبكة مياه تجريبية لـ**24 بيت** في **3 مناطق**. شغّلنا **192 سيناريو EPANET**، وخصّصنا **48 سيناريو** على مواسير منفصلة لاختبار المراقبة الصامتة.
 
-| الاختبار | التسريبات المكتشفة | إنذارات غير مطابقة | Precision | Recall | F1 | وسيط التأخير |
-|---|---:|---:|---:|---:|---:|---:|
-| الاختبار المستقل | 36 / 36 | 2 | 94.7% | 100% | **97.3%** | 115 دقيقة |
-| اختبار تعطل وتأخير العدادات | 36 / 36 | 3 | 92.3% | 100% | **96.0%** | 115 دقيقة |
+- [نتائج Final لشبكة 24 بيت](Neighborhood24-Final-Results.md)
+- [نتائج V2 Recovery لشبكة 24 بيت](Neighborhood24-Recovery-Results.md)
+- [تصميم الشبكة وملفات GIS وEPANET والداتا](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/neighborhood24/DESIGN.md)
 
-[ملفات وتشغيل Final](Final/README.md) · [نتائج Final بالتفصيل](Final/results/README.md) · [خريطة نتائج Final](Final/results/Neighborhood24_Shadow.gpkg)
+لكل نسخة جدول نتائج مستقل، وروابط ملف GIS وسجل الإنذارات والتقييم. أرقام التجربة من محاكاة شبكة فيها عدادات دخول للمناطق وعدادات خدمة للبيوت.
 
-## نتائج Recovery
+## الماكيت والتجارب السابقة
 
-| الاختبار | التسريبات المكتشفة | إنذارات غير مطابقة | Precision | Recall | F1 | وسيط التأخير |
-|---|---:|---:|---:|---:|---:|---:|
-| الاختبار المستقل | 36 / 36 | 3 | 92.3% | 100% | **96.0%** | 95 دقيقة |
-| اختبار تعطل وتأخير العدادات | 36 / 36 | 3 | 92.3% | 100% | **96.0%** | 105 دقيقة |
+- [README نسخة Final](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/README.md) · [تجربة L‑TOWN المؤرشفة](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/L-TOWN-EXPERIMENT.md)
+- [README نسخة V2 Recovery](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard_V2_Recovery_Complete_Source/README.md) · [تجربة L‑TOWN المؤرشفة](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard_V2_Recovery_Complete_Source/L-TOWN-EXPERIMENT.md)
 
-[ملفات وتشغيل Recovery](Recovery/README.md) · [نتائج Recovery بالتفصيل](Recovery/results/README.md) · [خريطة نتائج Recovery](Recovery/results/Neighborhood24_Shadow.gpkg)
-
-الأرقام من محاكاة EPANET على شبكة 24 بيت. التقييم شمل 36 تسريبًا وصلت إلى 0.10 م³/ساعة على الأقل. الاختبار فيه 40 تسريبًا إجمالًا، والـ4 الأصغر موثّقة في سجل الأحداث خارج حساب F1.
-
-## تنظيم الملفات
-
-كل نسخة مستقلة وبنفس التقسيمة:
-
-| المجلد | المحتوى |
-|---|---|
-| `network/` | GIS وملف شبكة EPANET |
-| `data/` | داتا الحساسات والسيناريوهات والتسريبات وتدقيق المحاكاة |
-| `models/` | سياسة الإنذار المثبّتة وملف النموذج المدرّب في Recovery |
-| `src/` | التوليد والتدريب وإعادة التشغيل والتحقق |
-| `results/` | جدول التقييم وسجلات الأحداث والإنذارات وGIS الخاص بالنتائج |

@@ -1,0 +1,21 @@
+=== MAQUETTE GIS ONBOARDING (Smart_Water_Maket_v2_3.gpkg) ===
+  Loaded: 25 nodes, 27 pipes, 3 zones, 16 devices
+  16-Scenario Noisy YF-S401 Benchmark (3 zones x 16 = 48 zone-tests):
+    TP=10, FP=2, FN=0 | Precision=83.3% | Recall=100.0% | F1=90.9%
+scenario true_zones pred_zones
+     S00       none       none
+     S01          A          A
+     S02          A          A
+     S03          B          B
+     S04          C          C
+     S05          B          B
+     S06          A          A
+     S07          C          C
+     S08        A,C        A|C
+     S09          B          B
+     S10          A          A
+     S11       none       none
+     S12       none       none
+     S13       none       none
+     S14       none       none
+     S15          A          A

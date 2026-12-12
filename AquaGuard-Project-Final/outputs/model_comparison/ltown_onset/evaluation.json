@@ -1,0 +1,72 @@
+{
+  "selection": {
+    "family": "boosted",
+    "threshold": 0.36,
+    "cooldown_h": 32
+  },
+  "validation": {
+    "events": 172,
+    "detected_within_24h": 57,
+    "unmatched_alarms": 63,
+    "unmatched_per_30_days": 0.63,
+    "event_f1": 0.3904109589041096,
+    "median_delay_h": 5.5
+  },
+  "test_by_corpus": {
+    "project": {
+      "onset": {
+        "events": 70,
+        "detected_within_24h": 28,
+        "unmatched_alarms": 19,
+        "unmatched_per_30_days": 0.35185185185185186,
+        "event_f1": 0.47863247863247865,
+        "median_delay_h": 6.666666666666667
+      },
+      "previous": {
+        "events": 70,
+        "detected_within_24h": 26,
+        "unmatched_alarms": 561,
+        "unmatched_per_30_days": 10.38888888888889,
+        "event_f1": 0.0791476407914764,
+        "median_delay_h": 8.833333333333334
+      }
+    },
+    "external": {
+      "onset": {
+        "events": 80,
+        "detected_within_24h": 21,
+        "unmatched_alarms": 58,
+        "unmatched_per_30_days": 1.0943396226415094,
+        "event_f1": 0.2641509433962264,
+        "median_delay_h": 5.333333333333333
+      },
+      "previous": {
+        "events": 80,
+        "detected_within_24h": 32,
+        "unmatched_alarms": 618,
+        "unmatched_per_30_days": 11.660377358490566,
+        "event_f1": 0.08767123287671233,
+        "median_delay_h": 11.75
+      }
+    }
+  },
+  "historical_2019": {
+    "onset": {
+      "events": 19,
+      "detected_within_24h": 5,
+      "unmatched_alarms": 35,
+      "unmatched_per_30_days": 2.8767123287671232,
+      "event_f1": 0.1694915254237288,
+      "median_delay_h": 2.0833333333333335
+    },
+    "previous": {
+      "events": 19,
+      "detected_within_24h": 8,
+      "unmatched_alarms": 149,
+      "unmatched_per_30_days": 12.246575342465754,
+      "event_f1": 0.09090909090909091,
+      "median_delay_h": 12.416666666666668
+    }
+  },
+  "historical_2019_previously_seen": true
+}

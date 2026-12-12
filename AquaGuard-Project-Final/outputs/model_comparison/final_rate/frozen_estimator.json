@@ -1,0 +1,6 @@
+{
+  "family": "robust_mean",
+  "sha256": "6cdd7c668bacffed1f2ba2a440224f9ff33821b7a9bbc7570f27000fc4b12c81",
+  "selected_on": "validation",
+  "selection_metric": "active MAE + 0.35 * inactive P95"
+}

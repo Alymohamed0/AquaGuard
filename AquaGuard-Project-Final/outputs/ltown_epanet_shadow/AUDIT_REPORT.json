@@ -1,0 +1,199 @@
+{
+  "n_scenarios_on_disk": 24,
+  "n_in_metadata": 24,
+  "n_requested": 24,
+  "files_with_wrong_row_count": [],
+  "observed_nan_or_inf_cells": 0,
+  "label_mismatches": [],
+  "onset_mismatches": [],
+  "aligned_label_mismatches": [],
+  "unmasked_dropped_cells": 0,
+  "scenarios_not_quantized": [],
+  "n_mask_files": 24,
+  "sensor_missing_fraction": {
+    "scenario_min": 0.011194229944229944,
+    "scenario_median": 0.011579660017160018,
+    "scenario_max": 0.012038824538824539
+  },
+  "category_counts": {
+    "single_leak": 11,
+    "multi_leak": 7,
+    "normal": 6
+  },
+  "operating_regime_counts": {
+    "shoulder_nominal": 7,
+    "winter_low": 6,
+    "summer_high": 6,
+    "peak_stress": 5
+  },
+  "global_demand_scale_range": [
+    0.7217182431991928,
+    1.130418767896723
+  ],
+  "n_leaks_per_scenario": {
+    "0": 6,
+    "1": 11,
+    "2": 3,
+    "3": 4
+  },
+  "leak_type_counts": {
+    "abrupt": 18,
+    "gradual": 11
+  },
+  "distinct_leak_pipes": 29,
+  "total_leaks": 29,
+  "leaks_with_repair": 11,
+  "area_c_leak_count": 1,
+  "repaired_leak_duration_h_range": [
+    37.66666666666666,
+    242.66666666666669
+  ],
+  "diameter_m_range": [
+    0.0064875313139443,
+    0.0245452507973348
+  ],
+  "discharge_coeff_range": [
+    0.600252741295242,
+    0.8857836933525782
+  ],
+  "onset_h_range": [
+    93.25,
+    214.58333333333331
+  ],
+  "growth_h_range": [
+    0.0,
+    116.33333333333331
+  ],
+  "persistent_leak_fraction": 0.6206896551724138,
+  "detection_lag_h": {
+    "min": 0.1666666666666572,
+    "median": 0.1666666666666856,
+    "max": 29.25
+  },
+  "distinct_reference_starts": 18,
+  "max_simultaneous_active_leaks": 3,
+  "leak_status_true_fraction": 0.34776992394179895,
+  "pressure_range_m": [
+    26.05,
+    57.050000000000004
+  ],
+  "flow_range_m3h": {
+    "Q_PUMP_1": [
+      -0.65,
+      44.97
+    ],
+    "Q_p227": [
+      11.59,
+      179.0
+    ],
+    "Q_p235": [
+      13.4,
+      202.6
+    ]
+  },
+  "tank_level_range_m": [
+    1.07,
+    3.91
+  ],
+  "tank_level_within_scenario_std": {
+    "min": 0.4396270092647847,
+    "median": 0.45394451553786686,
+    "max": 0.8738951122605547
+  },
+  "pump_zero_fraction": {
+    "overall": 0.014663938492063492,
+    "scenario_min": 0.00744047619047619,
+    "scenario_median": 0.014012896825396824,
+    "scenario_max": 0.021577380952380952
+  },
+  "p_n215_summary": {
+    "overall_min": 38.82,
+    "overall_max": 39.18,
+    "non_area_c_std_median": 0.020750206041881623,
+    "area_c_leak_std_max": 0.0884328617436302
+  },
+  "leak_rate_m3h_peak_per_leak": {
+    "min": 2.2981109619140625,
+    "median": 20.651752471923828,
+    "max": 40.389183044433594
+  },
+  "max_sensor_pressure_drop_m": {
+    "min": -0.0,
+    "50%": 0.62274,
+    "max": 3.26494
+  },
+  "max_sensor_pressure_rise_m": {
+    "min": 0.0,
+    "50%": 0.00114,
+    "max": 1.34385
+  },
+  "mass_balance_max_rel": {
+    "min": 0.0,
+    "50%": 0.0,
+    "max": 0.0
+  },
+  "leak_flow_rel_err": {
+    "min": 0.0,
+    "50%": 1e-05,
+    "max": 0.00024
+  },
+  "min_junction_pressure_m": {
+    "min": 23.14767,
+    "50%": 24.80423,
+    "max": 24.86142
+  },
+  "leak_scenarios_with_sensor_pressure_drop_lt_0.2m": 2,
+  "leak_scenarios_with_sensor_pressure_drop_lt_0.5m": 3,
+  "runtime_s_per_scenario": {
+    "mean": 4.4,
+    "max": 4.63
+  },
+  "n_rejected_attempts": 0,
+  "normal_vs_real_week1_pressure_mean_abs_diff_m": 0.09199614048230013,
+  "normal_vs_real_week1_flow_mean_m3h": {
+    "PUMP_1": {
+      "synthetic": 18.642167355976103,
+      "real": 15.660267857142857
+    },
+    "p227": {
+      "synthetic": 82.60390192966335,
+      "real": 74.13848214285714
+    },
+    "p235": {
+      "synthetic": 88.51528426417144,
+      "real": 78.38715277777777
+    }
+  },
+  "split_counts": {
+    "train": 18,
+    "val": 3,
+    "test": 3
+  },
+  "n_split_groups": 24,
+  "largest_group_n_scenarios": 1,
+  "reproducibility_max_abs_diff": {
+    "S000014": 0.0,
+    "S000012": 0.0,
+    "S000018": 0.0
+  },
+  "checks": {
+    "every_scenario_has_timeseries_file": true,
+    "n_accepted_equals_requested": true,
+    "all_files_have_expected_rows": true,
+    "no_nan_or_inf_in_observed_values": true,
+    "timestamps_regular_5min": true,
+    "leak_labels_consistent_with_timeseries": true,
+    "leak_onset_label_matches_first_active_row": true,
+    "detection_aligned_labels_consistent": true,
+    "dropped_samples_are_masked_nan": true,
+    "sensor_values_quantized": true,
+    "mask_files_present": true,
+    "tank_level_varies_over_time": true,
+    "each_leak_pipe_belongs_to_exactly_one_split_group": true,
+    "no_group_or_pipe_leakage_across_splits": true,
+    "no_real_BattLeDIM_leak_pipe_used": true,
+    "flow_sensor_pipes_never_leaking": true,
+    "re_simulation_reproduces_stored_data": true
+  },
+  "ALL_CHECKS_PASSED": true
+}
