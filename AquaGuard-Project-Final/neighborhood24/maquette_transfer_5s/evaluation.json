@@ -1,0 +1,40 @@
+{
+  "eligible_leaks": 36,
+  "all_physical_leaks": 40,
+  "detected": 20,
+  "unmatched_alarms": 12100,
+  "precision": 0.0016501650165016502,
+  "recall": 0.5555555555555556,
+  "f1": 0.003290556103981573,
+  "median_delay_seconds": 1735.0,
+  "controls": {
+    "normal": {
+      "scenarios": 8,
+      "with_alarm": 8
+    },
+    "flush": {
+      "scenarios": 8,
+      "with_alarm": 8
+    }
+  },
+  "network": "Neighborhood24",
+  "engine": "EPANET 2.2",
+  "scenarios": 48,
+  "duration_hours_per_scenario": 48,
+  "hydraulic_step_seconds": 5,
+  "report_interval_seconds": 5,
+  "demand_pattern_interval_seconds": 300,
+  "commissioning_hours": 12.0,
+  "linking_window_hours": 24,
+  "minimum_leak_m3h": 0.1,
+  "native_sensor_rows": 1658880,
+  "valid_fraction_post_commission": 0.7041347843792867,
+  "commissioning_failed_scenarios": 0,
+  "min_junction_pressure_m": 23.86673740859798,
+  "max_mass_balance_error_m3h": 6.234174287911287e-11,
+  "model_sha256": "f1566987cb07c9c341ff6a1feb0cfe6493e97b6b6d52850b99f95526348b4758",
+  "thresholds_or_weights_changed": false,
+  "retraining": false,
+  "inserted_samples": false,
+  "mode": "advisory_shadow"
+}

@@ -1,0 +1,26 @@
+{
+  "unmatched_by_scenario_mode": {
+    "abrupt": 2195,
+    "double": 1625,
+    "flush": 2074,
+    "gradual": 2014,
+    "intermittent": 1996,
+    "normal": 2196
+  },
+  "eligible_events_by_type": {
+    "abrupt": {
+      "size": 14,
+      "sum": 3
+    },
+    "gradual": {
+      "size": 15,
+      "sum": 10
+    },
+    "intermittent": {
+      "size": 7,
+      "sum": 7
+    }
+  },
+  "total_candidate_alarm_starts": 12120,
+  "test_hours_excluding_commissioning": 1728
+}

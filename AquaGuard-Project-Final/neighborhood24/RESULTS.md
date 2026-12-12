@@ -16,3 +16,5 @@
 [ملف GIS الخاص بالنتائج](final_shadow/Neighborhood24_Shadow.gpkg) · [الأرقام](final_shadow/evaluation.json) · [كل الأحداث](final_shadow/event_results.csv) · [الإنذارات](final_shadow/alarm_candidates.csv) · [سجل Shadow](final_shadow/shadow_log.parquet) · [السياسة المثبّتة](final_shadow/frozen_policy.json) · [اختبار التعطل](final_shadow/stress_evaluation.json)
 
 [تصميم الشبكة وطريقة إعادة التشغيل](DESIGN.md)
+
+[اختبار Final الأصلي بقراءات EPANET كل 5 ثواني](maquette_transfer_5s/README.md)

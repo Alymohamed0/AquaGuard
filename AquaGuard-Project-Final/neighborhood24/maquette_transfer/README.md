@@ -14,3 +14,5 @@
 [سجل الساعة الأصلية](final_original_clock/evaluation.json) · [نتائج ترتيب العينات](final_sample_index/evaluation.json) · [الإنذارات المرشحة](final_sample_index/alarm_candidates.csv) · [أحداث التسريب](final_sample_index/event_results.csv) · [سجل Shadow](final_sample_index/shadow_log.parquet) · [GIS للنتائج](final_sample_index/Neighborhood24_Shadow.gpkg)
 
 [نتائج الكاشف المجهز للشبكة الجديدة](../RESULTS.md) تجربة مستقلة.
+
+[اختبار Final الأصلي بقراءات EPANET كل 5 ثواني](../maquette_transfer_5s/README.md)

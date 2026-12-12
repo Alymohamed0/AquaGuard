@@ -14,6 +14,7 @@
 
 شغّلنا كواشف الماكيت المحفوظة على داتا EPANET لشبكة الـ24 بيت. التقارير التالية تخص نقل الكواشف الأصلية من غير إعادة تدريب:
 
+- [Final الأصلي على قراءات EPANET كل 5 ثواني](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/neighborhood24/maquette_transfer_5s/README.md)
 - [نقل موديل الماكيت الأصلي في Final](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard-Project-Final/neighborhood24/maquette_transfer/README.md)
 - [نقل كاشف EWMA الأصلي في Recovery](https://github.com/Alymohamed0/AquaGuard/blob/main/AquaGuard_V2_Recovery_Complete_Source/neighborhood24/maquette_transfer/README.md)
 
